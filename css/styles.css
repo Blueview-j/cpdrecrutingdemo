@@ -975,16 +975,22 @@ img.recruiter-photo { border-radius: 50%; object-fit: cover; }
 }
 .text-body h3 { font-size: 1.35rem; margin-bottom: .35rem; }
 .text-body p { margin: 0 0 1rem; color: rgba(255,255,255,.85); line-height: 1.5; }
-.text-btn { display: inline-flex; align-items: center; gap: .6rem; }
+.text-btn { align-items: center; gap: .6rem; }
 .text-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .text-hint-mobile { display: none; }
 
-/* Phones: no QR (you can't scan your own screen), just the tap-to-text button. Tablets and computers show the QR. */
-@media (max-width: 760px) {
+/*
+  Who sees what:
+  - Phones (small touchscreen): the "Text a Recruiter" button only, no QR (you can't scan your own screen).
+  - Everything else (desktops, laptops, tablets, narrow desktop windows): the QR code only, no button.
+*/
+.text-qr { display: block; }
+.text-btn { display: none; }
+@media (max-width: 760px) and (pointer: coarse) {
   .text-qr, .text-hint-desktop { display: none; }
   .text-hint-mobile { display: block; }
   .text-card { flex-direction: column; text-align: center; }
-  .text-btn { width: 100%; justify-content: center; }
+  .text-btn { display: inline-flex; width: 100%; justify-content: center; }
 }
 
 /* ---------- Patrol Aide card (FAQ sidebar) ---------- */
@@ -1017,5 +1023,4 @@ img.recruiter-photo { border-radius: 50%; object-fit: cover; }
 @media (max-width: 760px) { .aide-card { padding: 1.5rem; } }
 .faq-side .section-head { margin-bottom: 0; }
 
-.text-qr { display: block; }
-@media (max-width: 760px) { .text-qr { display: none; } }
+
