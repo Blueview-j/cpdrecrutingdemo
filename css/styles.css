@@ -1024,3 +1024,7 @@ img.recruiter-photo { border-radius: 50%; object-fit: cover; }
 .faq-side .section-head { margin-bottom: 0; }
 
 
+
+/* Lateral pay card: wordier headline ("14 Years of Service") at a size that fits on two lines, salary given more weight */
+.perk-big-words { font-size: 2.2rem; line-height: 1.05; }
+.lateral-perk-pay .perk-sub { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; line-height: 1; }
